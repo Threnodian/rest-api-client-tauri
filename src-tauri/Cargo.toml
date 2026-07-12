@@ -1,0 +1,27 @@
+[package]
+name = "rest-api-client-tauri"
+version = "0.1.0"
+description = "REST API Client (Postman-lite) - Tugas Early Bird OOP"
+authors = ["you"]
+edition = "2021"
+
+# Lihat lebih banyak keys yang bisa dikonfigurasi di:
+# https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# Nama lib harus underscore, bukan dash, karena dipakai sebagai identifier Rust di main.rs
+name = "rest_api_client_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Bagian TypeScript adalah otak aplikasi ini. Rust di sini sengaja dibuat setipis
+# mungkin: hanya menjalankan window Tauri dan mendaftarkan 2 plugin resmi
+# (fs untuk baca/tulis file, dialog untuk kotak dialog open/save native).
+# Tidak ada #[tauri::command] custom karena semua kebutuhan (HTTP request lewat
+# fetch, baca/tulis JSON lewat plugin) bisa dilakukan langsung dari sisi TypeScript.
+tauri = { version = "2", features = [] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"

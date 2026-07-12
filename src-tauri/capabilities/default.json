@@ -1,0 +1,30 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Izin bawaan untuk window utama: baca/tulis file data aplikasi (collections, requests, environments, history) di folder AppData, membuat folder data jika belum ada, serta membuka dialog Open/Save native untuk fitur import & export collection.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+
+    "fs:default",
+
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [{ "path": "$APPDATA/**" }]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [{ "path": "$APPDATA/**" }]
+    },
+    {
+      "identifier": "fs:allow-read-text-file",
+      "allow": [{ "path": "$APPDATA/**" }]
+    },
+    {
+      "identifier": "fs:allow-write-text-file",
+      "allow": [{ "path": "$APPDATA/**" }]
+    },
+
+    "dialog:default"
+  ]
+}
