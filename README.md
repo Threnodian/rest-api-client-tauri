@@ -1,7 +1,7 @@
-# REST API Client — Early Bird (TypeScript + Tauri)
+# REST API Client —  (TypeScript + Tauri)
 
 Aplikasi desktop REST API Client sederhana ("Postman-lite") yang dibangun dengan
-TypeScript, React, dan Tauri, sebagai tugas Early Bird mata kuliah
+TypeScript, React, dan Tauri, sebagai tugas mata kuliah
 Pemrograman Berorientasi Objek.
 
 Aplikasi ini membantu developer menyusun HTTP request, mengirimkannya, dan
